@@ -9,6 +9,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y docker.io
-          sudo docker run -d --name=mtproxy -p 443:443 telegrammessenger/proxy:latest
+          sudo docker run -d --name=mtproxy -p 8880:8880 telegrammessenger/proxy:latest
           sleep 10
           sudo docker logs mtproxy
+
