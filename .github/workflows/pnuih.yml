@@ -1,0 +1,14 @@
+name: Run Proxy
+on: workflow_dispatch
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install and Run MTProxy
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y docker.io
+          sudo docker run -d --name=mtproxy -p 443:443 telegrammessenger/proxy:latest
+          sleep 10
+          sudo docker logs mtproxy
